@@ -1,0 +1,31 @@
+# Layer rules for apps/api (see docs/adr/0001).
+# Domain knows nothing about delivery or infrastructure; controllers only talk to use cases.
+deptrac:
+  paths:
+    - ./app
+  layers:
+    - name: Domain
+      collectors:
+        - type: directory
+          value: app/Domain/.*
+    - name: Application
+      collectors:
+        - type: directory
+          value: app/Application/.*
+    - name: Infrastructure
+      collectors:
+        - type: directory
+          value: app/Infrastructure/.*
+    - name: Http
+      collectors:
+        - type: directory
+          value: app/Http/.*
+  ruleset:
+    Domain: ~
+    Application:
+      - Domain
+    Infrastructure:
+      - Domain
+      - Application
+    Http:
+      - Application
