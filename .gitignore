@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Build, cache and test output
+dist/
+coverage/
+.phpunit.cache/
+.phpunit.result.cache
+*.cache
+test-results/
+playwright-report/
+bench/results/*.local.json
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
