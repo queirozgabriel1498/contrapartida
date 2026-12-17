@@ -2,6 +2,17 @@
 
 Read this before changing anything. Keep it short and true; update it when a convention changes.
 
+## Commands
+
+- Start services: `make up` (PostgreSQL 18, Redis, Mailpit; ports configurable in `.env`, see `.env.example`)
+- Install everything: `make install`
+- All checks: `make check`
+- Backend only: `cd apps/api && composer check` (pint --test, phpstan max, deptrac, pest)
+- One package: `cd packages/<name> && composer check`
+- Frontend only: `cd apps/web && npm run check` (tsc, oxlint, prettier, vitest)
+- Replay a failed property test: `CONTRAPARTIDA_SEED=<seed> composer test`
+- API dev server: `cd apps/api && php artisan serve --port=8001`; web dev server: `cd apps/web && npm run dev`
+
 ## Invariants (never break, never work around)
 
 - Money is `int` cents through `Contrapartida\Money\Money`. No float anywhere money flows, including parsing.
