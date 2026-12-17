@@ -1,0 +1,42 @@
+{
+    "name": "contrapartida/br-documents",
+    "description": "CPF and CNPJ (including the alphanumeric CNPJ from July 2026): validation, normalization, formatting and generation.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.33",
+        "pestphp/pest": "^5.4",
+        "phpstan/phpstan": "^2.4"
+    },
+    "autoload": {
+        "psr-4": {
+            "Contrapartida\\BrDocuments\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Contrapartida\\BrDocuments\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "@php vendor/bin/pest",
+        "lint": "@php vendor/bin/pint --test",
+        "fix": "@php vendor/bin/pint",
+        "stan": "@php vendor/bin/phpstan analyse --no-progress",
+        "check": ["@lint", "@stan", "@test"]
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.4.1"
+        },
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
