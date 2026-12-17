@@ -1,0 +1,116 @@
+layout: cnab400-itau-collection-return
+bank_code: "341"
+source:
+  document: 'Itaú, "Cobrança CNAB 400 - Intercâmbio Eletrônico de Arquivos"'
+  published: 2017-01
+  pages: [13, 14, 15, 16, 17]
+  sha256: 0e0fd3456e58f18deb29918452771b1c68f52b98afc9dcfd7a8c12d04242c280
+  verified_on: 2026-12-16
+record_length: 400
+records:
+  - name: file_header
+    page: 13
+    when: { record_type: "0" }
+    fields:
+      - { name: record_type,          start: 1,   length: 1,   type: numeric,     default: "0" }
+      - { name: direction,            start: 2,   length: 1,   type: numeric,     default: "2" }
+      - { name: direction_literal,    start: 3,   length: 7,   type: alpha,       default: "RETORNO" }
+      - { name: service_code,         start: 10,  length: 2,   type: numeric,     default: "01" }
+      - { name: service_literal,      start: 12,  length: 15,  type: alpha,       default: "COBRANCA" }
+      - { name: branch,               start: 27,  length: 4,   type: numeric }
+      - { name: zeros_1,              start: 31,  length: 2,   type: zeros }
+      - { name: account,              start: 33,  length: 5,   type: numeric }
+      - { name: account_check_digit,  start: 38,  length: 1,   type: numeric }
+      - { name: filler_1,             start: 39,  length: 8,   type: blank }
+      - { name: company_name,         start: 47,  length: 30,  type: alpha }
+      - { name: bank_code,            start: 77,  length: 3,   type: numeric,     default: "341" }
+      - { name: bank_name,            start: 80,  length: 15,  type: alpha }
+      - { name: generated_on,         start: 95,  length: 6,   type: date_ddmmyy }
+      - { name: density,              start: 101, length: 5,   type: numeric }
+      - { name: density_unit,         start: 106, length: 3,   type: alpha,       default: "BPI" }
+      - { name: return_sequence,      start: 109, length: 5,   type: numeric }
+      - { name: credit_on,            start: 114, length: 6,   type: date_ddmmyy }
+      - { name: filler_2,             start: 120, length: 275, type: blank }
+      - { name: record_sequence,      start: 395, length: 6,   type: numeric,     default: "000001" }
+  - name: detail
+    page: 14
+    when: { record_type: "1" }
+    fields:
+      - { name: record_type,          start: 1,   length: 1,   type: numeric,     default: "1" }
+      - { name: company_doc_type,     start: 2,   length: 2,   type: numeric }
+      - { name: company_doc,          start: 4,   length: 14,  type: numeric }
+      - { name: branch,               start: 18,  length: 4,   type: numeric }
+      - { name: zeros_1,              start: 22,  length: 2,   type: zeros }
+      - { name: account,              start: 24,  length: 5,   type: numeric }
+      - { name: account_check_digit,  start: 29,  length: 1,   type: numeric }
+      - { name: filler_1,             start: 30,  length: 8,   type: blank }
+      - { name: company_reference,    start: 38,  length: 25,  type: alpha }
+      - { name: nosso_numero,         start: 63,  length: 8,   type: numeric }
+      - { name: filler_2,             start: 71,  length: 12,  type: blank }
+      - { name: wallet,               start: 83,  length: 3,   type: numeric }
+      - { name: nosso_numero_2,       start: 86,  length: 8,   type: numeric }
+      - { name: nosso_numero_check_digit, start: 94, length: 1, type: numeric }
+      - { name: filler_3,             start: 95,  length: 13,  type: blank }
+      - { name: wallet_code,          start: 108, length: 1,   type: alpha }
+      - { name: occurrence_code,      start: 109, length: 2,   type: numeric }
+      - { name: occurred_on,          start: 111, length: 6,   type: date_ddmmyy }
+      - { name: document_number,      start: 117, length: 10,  type: alpha }
+      - { name: nosso_numero_confirmation, start: 127, length: 8, type: numeric }
+      - { name: filler_4,             start: 135, length: 12,  type: blank }
+      - { name: due_on,               start: 147, length: 6,   type: date_ddmmyy }
+      - { name: face_amount,          start: 153, length: 13,  type: amount, decimals: 2 }
+      - { name: collecting_bank,      start: 166, length: 3,   type: numeric }
+      - { name: collecting_branch,    start: 169, length: 4,   type: numeric }
+      - { name: collecting_branch_check_digit, start: 173, length: 1, type: numeric }
+      - { name: kind,                 start: 174, length: 2,   type: numeric }
+      - { name: fee,                  start: 176, length: 13,  type: amount, decimals: 2 }
+      - { name: filler_5,             start: 189, length: 26,  type: blank }
+      - { name: iof,                  start: 215, length: 13,  type: amount, decimals: 2 }
+      - { name: rebate,               start: 228, length: 13,  type: amount, decimals: 2 }
+      - { name: discount,             start: 241, length: 13,  type: amount, decimals: 2 }
+      - { name: principal,            start: 254, length: 13,  type: amount, decimals: 2 }
+      - { name: charges,              start: 267, length: 13,  type: amount, decimals: 2 }
+      - { name: other_credits,        start: 280, length: 13,  type: amount, decimals: 2 }
+      - { name: dda_indicator,        start: 293, length: 1,   type: alpha }
+      - { name: filler_6,             start: 294, length: 2,   type: blank }
+      - { name: credit_on,            start: 296, length: 6,   type: alpha }
+      - { name: cancelled_instruction, start: 302, length: 4,  type: numeric }
+      - { name: filler_7,             start: 306, length: 6,   type: blank }
+      - { name: zeros_2,              start: 312, length: 13,  type: zeros }
+      - { name: payer_name,           start: 325, length: 30,  type: alpha }
+      - { name: filler_8,             start: 355, length: 23,  type: blank }
+      - { name: errors_or_messages,   start: 378, length: 8,   type: alpha }
+      - { name: filler_9,             start: 386, length: 7,   type: blank }
+      - { name: liquidation_code,     start: 393, length: 2,   type: alpha }
+      - { name: record_sequence,      start: 395, length: 6,   type: numeric }
+  - name: file_trailer
+    page: 17
+    when: { record_type: "9" }
+    fields:
+      - { name: record_type,          start: 1,   length: 1,   type: numeric,     default: "9" }
+      - { name: direction,            start: 2,   length: 1,   type: numeric,     default: "2" }
+      - { name: service_code,         start: 3,   length: 2,   type: numeric,     default: "01" }
+      - { name: bank_code,            start: 5,   length: 3,   type: numeric,     default: "341" }
+      - { name: filler_1,             start: 8,   length: 10,  type: blank }
+      - { name: simple_count,         start: 18,  length: 8,   type: numeric }
+      - { name: simple_total,         start: 26,  length: 14,  type: amount, decimals: 2 }
+      - { name: simple_notice,        start: 40,  length: 8,   type: alpha }
+      - { name: filler_2,             start: 48,  length: 10,  type: blank }
+      - { name: linked_count,         start: 58,  length: 8,   type: numeric }
+      - { name: linked_total,         start: 66,  length: 14,  type: amount, decimals: 2 }
+      - { name: linked_notice,        start: 80,  length: 8,   type: alpha }
+      - { name: filler_3,             start: 88,  length: 90,  type: blank }
+      - { name: direct_count,         start: 178, length: 8,   type: numeric }
+      - { name: direct_total,         start: 186, length: 14,  type: amount, decimals: 2 }
+      - { name: direct_notice,        start: 200, length: 8,   type: alpha }
+      - { name: return_sequence,      start: 208, length: 5,   type: numeric }
+      - { name: detail_count,         start: 213, length: 8,   type: numeric }
+      - { name: total_amount,         start: 221, length: 14,  type: amount, decimals: 2 }
+      - { name: filler_4,             start: 235, length: 160, type: blank }
+      - { name: record_sequence,      start: 395, length: 6,   type: numeric }
+  - name: cheque_detail   # page 15: also record type 1; told apart by occurrence 69 (cheque devolvido) or 76 (cheque compensado). Inferred, confirm with a sample file
+    when: { record_type: "1", occurrence_code: ["69", "76"] }
+    keep_raw: true
+  - name: optional_detail_4   # page 16: credit split (rateio)
+    when: { record_type: "4" }
+    keep_raw: true

@@ -1,0 +1,113 @@
+layout: cnab400-bradesco-collection-return
+bank_code: "237"
+source:
+  document: 'Bradesco, Manual de Procedimentos nº 4008.524.0121 "Troca de Arquivos - Cobrança Bradesco", versão 17'
+  published: 2020-09-28
+  pages: [35, 36, 37, 38, 40, 41]
+  sha256: e5a4fc2c365420bf7f6e36f0354c091a368917ed38baebe0447f6dfadc8d7770
+  verified_on: 2026-12-16
+record_length: 400
+records:
+  - name: file_header
+    pages: [35]
+    when: { record_type: "0" }
+    fields:
+      - { name: record_type,          start: 1,   length: 1,   type: numeric,     default: "0" }
+      - { name: direction,            start: 2,   length: 1,   type: numeric,     default: "2" }
+      - { name: direction_literal,    start: 3,   length: 7,   type: alpha }
+      - { name: service_code,         start: 10,  length: 2,   type: numeric,     default: "01" }
+      - { name: service_literal,      start: 12,  length: 15,  type: alpha }
+      - { name: company_code,         start: 27,  length: 20,  type: numeric }
+      - { name: company_name,         start: 47,  length: 30,  type: alpha }
+      - { name: bank_code,            start: 77,  length: 3,   type: numeric,     default: "237" }
+      - { name: bank_name,            start: 80,  length: 15,  type: alpha }
+      - { name: recorded_on,          start: 95,  length: 6,   type: date_ddmmyy }
+      - { name: density,              start: 101, length: 8,   type: numeric,     default: "01600000" }
+      - { name: notice_number,        start: 109, length: 5,   type: numeric }
+      - { name: filler_1,             start: 114, length: 266, type: blank }
+      - { name: credit_on,            start: 380, length: 6,   type: date_ddmmyy }
+      - { name: filler_2,             start: 386, length: 9,   type: blank }
+      - { name: record_sequence,      start: 395, length: 6,   type: numeric,     default: "000001" }
+  - name: detail
+    pages: [36, 37, 38]
+    when: { record_type: "1" }
+    fields:
+      - { name: record_type,          start: 1,   length: 1,   type: numeric,     default: "1" }
+      - { name: company_doc_type,     start: 2,   length: 2,   type: numeric }
+      - { name: company_doc,          start: 4,   length: 14,  type: numeric }
+      - { name: zeros_1,              start: 18,  length: 3,   type: zeros }
+      - { name: company_id_at_bank,   start: 21,  length: 17,  type: alpha }
+      - { name: company_reference,    start: 38,  length: 25,  type: alpha }
+      - { name: zeros_2,              start: 63,  length: 8,   type: zeros }
+      - { name: nosso_numero,         start: 71,  length: 12,  type: alpha }
+      - { name: bank_use_1,           start: 83,  length: 10,  type: zeros }
+      - { name: bank_use_2,           start: 93,  length: 12,  type: alpha }
+      - { name: credit_split_flag,    start: 105, length: 1,   type: alpha }
+      - { name: installments,         start: 106, length: 2,   type: numeric }
+      - { name: wallet,               start: 108, length: 1,   type: numeric }
+      - { name: occurrence_code,      start: 109, length: 2,   type: numeric }
+      - { name: occurred_on,          start: 111, length: 6,   type: date_ddmmyy }
+      - { name: document_number,      start: 117, length: 10,  type: alpha }
+      - { name: nosso_numero_2,       start: 127, length: 20,  type: alpha }
+      - { name: due_on,               start: 147, length: 6,   type: date_ddmmyy }
+      - { name: face_amount,          start: 153, length: 13,  type: amount, decimals: 2 }
+      - { name: collecting_bank,      start: 166, length: 3,   type: numeric }
+      - { name: collecting_branch,    start: 169, length: 5,   type: numeric }
+      - { name: kind,                 start: 174, length: 2,   type: blank }
+      - { name: fee,                  start: 176, length: 13,  type: amount, decimals: 2 }
+      - { name: other_expenses,       start: 189, length: 13,  type: amount, decimals: 2 }
+      - { name: overdue_operation_interest, start: 202, length: 13, type: amount, decimals: 2 }
+      - { name: iof,                  start: 215, length: 13,  type: amount, decimals: 2 }
+      - { name: rebate,               start: 228, length: 13,  type: amount, decimals: 2 }
+      - { name: discount,             start: 241, length: 13,  type: amount, decimals: 2 }
+      - { name: paid_amount,          start: 254, length: 13,  type: amount, decimals: 2 }
+      - { name: late_interest,        start: 267, length: 13,  type: amount, decimals: 2 }
+      - { name: other_credits,        start: 280, length: 13,  type: amount, decimals: 2 }
+      - { name: filler_1,             start: 293, length: 2,   type: blank }
+      - { name: protest_reason,       start: 295, length: 1,   type: alpha }
+      - { name: credit_on,            start: 296, length: 6,   type: date_ddmmyy }
+      - { name: payment_origin,       start: 302, length: 3,   type: numeric }
+      - { name: filler_2,             start: 305, length: 10,  type: blank }
+      - { name: cheque_bank_code,     start: 315, length: 4,   type: numeric }
+      - { name: occurrence_reasons,   start: 319, length: 10,  type: numeric }
+      - { name: filler_3,             start: 329, length: 40,  type: blank }
+      - { name: notary_number,        start: 369, length: 2,   type: numeric }
+      - { name: protocol_number,      start: 371, length: 10,  type: alpha }
+      - { name: filler_4,             start: 381, length: 14,  type: blank }
+      - { name: record_sequence,      start: 395, length: 6,   type: numeric }
+  - name: file_trailer
+    pages: [40, 41]
+    when: { record_type: "9" }
+    fields:
+      - { name: record_type,          start: 1,   length: 1,   type: numeric,     default: "9" }
+      - { name: direction,            start: 2,   length: 1,   type: numeric,     default: "2" }
+      - { name: record_kind,          start: 3,   length: 2,   type: numeric,     default: "01" }
+      - { name: bank_code,            start: 5,   length: 3,   type: numeric,     default: "237" }
+      - { name: filler_1,             start: 8,   length: 10,  type: blank }
+      - { name: collection_count,     start: 18,  length: 8,   type: numeric }
+      - { name: collection_total,     start: 26,  length: 14,  type: amount, decimals: 2 }
+      - { name: notice_number,        start: 40,  length: 8,   type: numeric }
+      - { name: filler_2,             start: 48,  length: 10,  type: blank }
+      - { name: entries_count,        start: 58,  length: 5,   type: numeric }
+      - { name: entries_total,        start: 63,  length: 12,  type: amount, decimals: 2 }
+      - { name: settlements_total_a,  start: 75,  length: 12,  type: amount, decimals: 2 }
+      - { name: settlements_count,    start: 87,  length: 5,   type: numeric }
+      - { name: settlements_total_b,  start: 92,  length: 12,  type: amount, decimals: 2 }
+      - { name: write_offs_count,     start: 104, length: 5,   type: numeric }
+      - { name: write_offs_total,     start: 109, length: 12,  type: amount, decimals: 2 }
+      - { name: rebates_cancelled_count, start: 121, length: 5, type: numeric }
+      - { name: rebates_cancelled_total, start: 126, length: 12, type: amount, decimals: 2 }
+      - { name: due_dates_changed_count, start: 138, length: 5, type: numeric }
+      - { name: due_dates_changed_total, start: 143, length: 12, type: amount, decimals: 2 }
+      - { name: rebates_granted_count, start: 155, length: 5,  type: numeric }
+      - { name: rebates_granted_total, start: 160, length: 12, type: amount, decimals: 2 }
+      - { name: protests_confirmed_count, start: 172, length: 5, type: numeric }
+      - { name: protests_confirmed_total, start: 177, length: 12, type: amount, decimals: 2 }
+      - { name: filler_3,             start: 189, length: 174, type: blank }
+      - { name: credit_splits_total,  start: 363, length: 15,  type: amount, decimals: 2 }
+      - { name: credit_splits_count,  start: 378, length: 8,   type: numeric }
+      - { name: filler_4,             start: 386, length: 9,   type: blank }
+      - { name: record_sequence,      start: 395, length: 6,   type: numeric }
+  - name: credit_split_detail   # type 3, rateio de crédito (pages 38-39)
+    when: { record_type: "3" }
+    keep_raw: true

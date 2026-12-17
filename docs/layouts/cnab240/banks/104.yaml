@@ -1,0 +1,28 @@
+bank_code: "104"
+extends: cnab240-statement
+source:
+  document: 'Caixa, "Leiaute de Arquivo Padrão CNAB 240 - Extrato Eletrônico para Conciliação Bancária" (38.185 v005)'
+  published: 2022-05
+  pages: [7, 8, 9, 10]
+  sha256: 99b0c4b659a7072dbd168ac8f97e3b6d62ffa15ec0759ccf1dd5309e2e669401
+  verified_on: 2026-12-16
+record: statement_detail_e
+variants:
+  - when: { batch_layout_version: "033" }   # Caixa "versão 089", page 8
+    page: 8
+    replace:
+      - { name: document_number,     start: 202, length: 7,  type: alpha }
+      - { name: document_complement, start: 209, length: 32, type: alpha }
+  - when: { batch_layout_version: "030" }   # Caixa "versão 040", page 9: no entry nature
+    page: 9
+    replace:
+      - { name: filler_2,            start: 103, length: 9,  type: blank }
+      - { name: document_number,     start: 202, length: 7,  type: alpha }
+      - { name: document_complement, start: 209, length: 32, type: alpha }
+  - when: { batch_layout_version: "020" }   # Caixa "versão 030", page 10: 103-142 blank, no accounting date
+    page: 10
+    replace:
+      - { name: filler_2,            start: 103, length: 40, type: blank }
+      - { name: document_number,     start: 202, length: 7,  type: alpha }
+      - { name: document_complement, start: 209, length: 13, type: alpha }
+      - { name: filler_3,            start: 222, length: 19, type: blank }

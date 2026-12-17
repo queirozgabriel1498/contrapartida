@@ -1,0 +1,116 @@
+layout: cnab240-collection-return
+source:
+  document: 'FEBRABAN "Layout Padrão Febraban 240 posições" V11.0'
+  published: 2026-09-11
+  pages: [68, 83, 84, 87]
+  sha256: 95a67618027784e9b9b4c4a48c8290082c2bb2245db758619a733f80f36204f4
+  verified_on: 2026-12-13
+record_length: 240
+records:
+  - name: collection_batch_header
+    page: 68
+    when: { record_type: "1", service_type: "01" }
+    fields:
+      - { name: bank_code,                  start: 1,   length: 3,   type: numeric,       ref: G001 }
+      - { name: batch,                      start: 4,   length: 4,   type: numeric,       ref: G002 }
+      - { name: record_type,                start: 8,   length: 1,   type: numeric,       ref: G003, default: "1" }
+      - { name: operation_type,             start: 9,   length: 1,   type: alpha,         ref: G028 }
+      - { name: service_type,               start: 10,  length: 2,   type: numeric,       ref: G025, default: "01" }
+      - { name: filler_1,                   start: 12,  length: 2,   type: blank,         ref: G004 }
+      - { name: batch_layout_version,       start: 14,  length: 3,   type: numeric,       ref: G030, default: "060" }
+      - { name: filler_2,                   start: 17,  length: 1,   type: blank,         ref: G004 }
+      - { name: company_doc_type,           start: 18,  length: 1,   type: numeric,       ref: G005 }
+      - { name: company_doc,                start: 19,  length: 15,  type: alpha,         ref: G006 }
+      - { name: agreement_code,             start: 34,  length: 20,  type: alpha,         ref: G007 }
+      - { name: branch,                     start: 54,  length: 5,   type: numeric,       ref: G008 }
+      - { name: branch_check_digit,         start: 59,  length: 1,   type: alpha,         ref: G009 }
+      - { name: account,                    start: 60,  length: 12,  type: numeric,       ref: G010 }
+      - { name: account_check_digit,        start: 72,  length: 1,   type: alpha,         ref: G011 }
+      - { name: branch_account_check_digit, start: 73,  length: 1,   type: alpha,         ref: G012 }
+      - { name: company_name,               start: 74,  length: 30,  type: alpha,         ref: G013 }
+      - { name: message_1,                  start: 104, length: 40,  type: alpha,         ref: C073 }
+      - { name: message_2,                  start: 144, length: 40,  type: alpha,         ref: C073 }
+      - { name: return_number,              start: 184, length: 8,   type: numeric,       ref: G079 }
+      - { name: recorded_on,                start: 192, length: 8,   type: date_ddmmyyyy, ref: G068 }
+      - { name: credit_on,                  start: 200, length: 8,   type: date_ddmmyyyy, ref: C003 }
+      - { name: filler_3,                   start: 208, length: 33,  type: blank,         ref: G004 }
+  - name: collection_detail_t
+    page: 83
+    when: { record_type: "3", segment: "T" }
+    fields:
+      - { name: bank_code,                     start: 1,   length: 3,   type: numeric,       ref: G001 }
+      - { name: batch,                         start: 4,   length: 4,   type: numeric,       ref: G002 }
+      - { name: record_type,                   start: 8,   length: 1,   type: numeric,       ref: G003, default: "3" }
+      - { name: record_sequence,               start: 9,   length: 5,   type: numeric,       ref: G038 }
+      - { name: segment,                       start: 14,  length: 1,   type: alpha,         ref: G039, default: "T" }
+      - { name: filler_1,                      start: 15,  length: 1,   type: blank,         ref: G004 }
+      - { name: movement_code,                 start: 16,  length: 2,   type: numeric,       ref: C044 }
+      - { name: branch,                        start: 18,  length: 5,   type: numeric,       ref: G008 }
+      - { name: branch_check_digit,            start: 23,  length: 1,   type: numeric,       ref: G009 }
+      - { name: account,                       start: 24,  length: 12,  type: numeric,       ref: G010 }
+      - { name: account_check_digit,           start: 36,  length: 1,   type: numeric,       ref: G011 }
+      - { name: branch_account_check_digit,    start: 37,  length: 1,   type: numeric,       ref: G012 }
+      - { name: nosso_numero,                  start: 38,  length: 20,  type: alpha,         ref: G069 }
+      - { name: wallet,                        start: 58,  length: 1,   type: numeric,       ref: C006 }
+      - { name: document_number,               start: 59,  length: 15,  type: alpha,         ref: C011 }
+      - { name: due_on,                        start: 74,  length: 8,   type: date_ddmmyyyy, ref: C012 }
+      - { name: face_amount,                   start: 82,  length: 15,  type: amount,        decimals: 2, ref: G070 }
+      - { name: collecting_bank,               start: 97,  length: 3,   type: numeric,       ref: C045 }
+      - { name: collecting_branch,             start: 100, length: 5,   type: numeric,       ref: G008 }
+      - { name: collecting_branch_check_digit, start: 105, length: 1,   type: numeric,       ref: G009 }
+      - { name: company_reference,             start: 106, length: 25,  type: alpha,         ref: G072 }
+      - { name: currency_code,                 start: 131, length: 2,   type: numeric,       ref: G065 }
+      - { name: payer_doc_type,                start: 133, length: 1,   type: numeric,       ref: G005 }
+      - { name: payer_doc,                     start: 134, length: 15,  type: alpha,         ref: G006 }
+      - { name: payer_name,                    start: 149, length: 40,  type: alpha,         ref: G013 }
+      - { name: credit_contract,               start: 189, length: 10,  type: numeric,       ref: C030 }
+      - { name: fee,                           start: 199, length: 15,  type: amount,        decimals: 2, ref: G076 }
+      - { name: occurrence_reasons,            start: 214, length: 10,  type: alpha,         ref: C047 }
+      - { name: filler_2,                      start: 224, length: 17,  type: blank,         ref: G004 }
+  - name: collection_detail_u
+    page: 84
+    when: { record_type: "3", segment: "U" }
+    fields:
+      - { name: bank_code,                   start: 1,   length: 3,   type: numeric,       ref: G001 }
+      - { name: batch,                       start: 4,   length: 4,   type: numeric,       ref: G002 }
+      - { name: record_type,                 start: 8,   length: 1,   type: numeric,       ref: G003, default: "3" }
+      - { name: record_sequence,             start: 9,   length: 5,   type: numeric,       ref: G038 }
+      - { name: segment,                     start: 14,  length: 1,   type: alpha,         ref: G039, default: "U" }
+      - { name: filler_1,                    start: 15,  length: 1,   type: blank,         ref: G004 }
+      - { name: movement_code,               start: 16,  length: 2,   type: numeric,       ref: C044 }
+      - { name: charges,                     start: 18,  length: 15,  type: amount,        decimals: 2, ref: C048 }
+      - { name: discount,                    start: 33,  length: 15,  type: amount,        decimals: 2, ref: C049 }
+      - { name: rebate,                      start: 48,  length: 15,  type: amount,        decimals: 2, ref: C050 }
+      - { name: iof,                         start: 63,  length: 15,  type: amount,        decimals: 2, ref: G077 }
+      - { name: paid_amount,                 start: 78,  length: 15,  type: amount,        decimals: 2, ref: C052 }
+      - { name: net_credit,                  start: 93,  length: 15,  type: amount,        decimals: 2, ref: G078 }
+      - { name: other_expenses,              start: 108, length: 15,  type: amount,        decimals: 2, ref: C054 }
+      - { name: other_credits,               start: 123, length: 15,  type: amount,        decimals: 2, ref: C055 }
+      - { name: occurred_on,                 start: 138, length: 8,   type: date_ddmmyyyy, ref: C056 }
+      - { name: credit_on,                   start: 146, length: 8,   type: date_ddmmyyyy, ref: C057 }
+      - { name: payer_occurrence_code,       start: 154, length: 4,   type: alpha,         ref: A001 }
+      - { name: payer_occurrence_on,         start: 158, length: 8,   type: alpha,         ref: C058 }
+      - { name: payer_occurrence_amount,     start: 166, length: 15,  type: amount,        decimals: 2, ref: C059 }
+      - { name: payer_occurrence_complement, start: 181, length: 30,  type: alpha,         ref: A002 }
+      - { name: correspondent_bank,          start: 211, length: 3,   type: numeric,       ref: C031 }
+      - { name: correspondent_nosso_numero,  start: 214, length: 20,  type: numeric,       ref: C032 }
+      - { name: filler_2,                    start: 234, length: 7,   type: blank,         ref: G004 }
+  - name: collection_batch_trailer
+    page: 87
+    when: { record_type: "5", batch_service: "01" }
+    fields:
+      - { name: bank_code,        start: 1,   length: 3,   type: numeric,       ref: G001 }
+      - { name: batch,            start: 4,   length: 4,   type: numeric,       ref: G002 }
+      - { name: record_type,      start: 8,   length: 1,   type: numeric,       ref: G003, default: "5" }
+      - { name: filler_1,         start: 9,   length: 9,   type: blank,         ref: G004 }
+      - { name: record_count,     start: 18,  length: 6,   type: numeric,       ref: G057 }
+      - { name: simple_count,     start: 24,  length: 6,   type: numeric,       ref: C070 }
+      - { name: simple_total,     start: 30,  length: 17,  type: amount,        decimals: 2, ref: C071 }
+      - { name: linked_count,     start: 47,  length: 6,   type: numeric,       ref: C070 }
+      - { name: linked_total,     start: 53,  length: 17,  type: amount,        decimals: 2, ref: C071 }
+      - { name: pledged_count,    start: 70,  length: 6,   type: numeric,       ref: C070 }
+      - { name: pledged_total,    start: 76,  length: 17,  type: amount,        decimals: 2, ref: C071 }
+      - { name: discounted_count, start: 93,  length: 6,   type: numeric,       ref: C070 }
+      - { name: discounted_total, start: 99,  length: 17,  type: amount,        decimals: 2, ref: C071 }
+      - { name: notice_number,    start: 116, length: 8,   type: alpha,         ref: C072 }
+      - { name: filler_2,         start: 124, length: 117, type: blank,         ref: G004 }

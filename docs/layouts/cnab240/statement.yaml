@@ -1,0 +1,101 @@
+layout: cnab240-statement
+source:
+  document: 'FEBRABAN "Layout Padrão Febraban 240 posições" V11.0'
+  published: 2026-09-11
+  pages: [103, 104, 107]
+  sha256: 95a67618027784e9b9b4c4a48c8290082c2bb2245db758619a733f80f36204f4
+  verified_on: 2026-12-13
+record_length: 240
+records:
+  - name: statement_batch_header
+    page: 103
+    when: { record_type: "1", service_type: "04" }
+    fields:
+      - { name: bank_code,                  start: 1,   length: 3,   type: numeric,       ref: G001 }
+      - { name: batch,                      start: 4,   length: 4,   type: numeric,       ref: G002 }
+      - { name: record_type,                start: 8,   length: 1,   type: numeric,       ref: G003, default: "1" }
+      - { name: operation_type,             start: 9,   length: 1,   type: alpha,         ref: G028, default: "E" }
+      - { name: service_type,               start: 10,  length: 2,   type: numeric,       ref: G025, default: "04" }
+      - { name: entry_form,                 start: 12,  length: 2,   type: numeric,       ref: G029 }
+      - { name: batch_layout_version,       start: 14,  length: 3,   type: numeric,       ref: G030, default: "033" }
+      - { name: filler_1,                   start: 17,  length: 1,   type: blank,         ref: G004 }
+      - { name: company_doc_type,           start: 18,  length: 1,   type: numeric,       ref: G005 }
+      - { name: company_doc,                start: 19,  length: 14,  type: alpha,         ref: G006 }
+      - { name: agreement_code,             start: 33,  length: 20,  type: alpha,         ref: G007 }
+      - { name: branch,                     start: 53,  length: 5,   type: numeric,       ref: G008 }
+      - { name: branch_check_digit,         start: 58,  length: 1,   type: alpha,         ref: G009 }
+      - { name: account,                    start: 59,  length: 12,  type: numeric,       ref: G010 }
+      - { name: account_check_digit,        start: 71,  length: 1,   type: alpha,         ref: G011 }
+      - { name: branch_account_check_digit, start: 72,  length: 1,   type: alpha,         ref: G012 }
+      - { name: company_name,               start: 73,  length: 30,  type: alpha,         ref: G013 }
+      - { name: filler_2,                   start: 103, length: 40,  type: blank,         ref: G004 }
+      - { name: opening_balance_on,         start: 143, length: 8,   type: date_ddmmyyyy, ref: G080 }
+      - { name: opening_balance,            start: 151, length: 18,  type: amount,        decimals: 2, ref: E002 }
+      - { name: opening_balance_side,       start: 169, length: 1,   type: alpha,         ref: G081 }
+      - { name: opening_balance_status,     start: 170, length: 1,   type: alpha,         ref: G082 }
+      - { name: currency,                   start: 171, length: 3,   type: alpha,         ref: G040 }
+      - { name: statement_sequence,         start: 174, length: 5,   type: numeric,       ref: G083 }
+      - { name: filler_3,                   start: 179, length: 62,  type: blank,         ref: G004 }
+  - name: statement_detail_e
+    page: 104
+    when: { record_type: "3", segment: "E" }
+    fields:
+      - { name: bank_code,                  start: 1,   length: 3,   type: numeric,       ref: G001 }
+      - { name: batch,                      start: 4,   length: 4,   type: numeric,       ref: G002 }
+      - { name: record_type,                start: 8,   length: 1,   type: numeric,       ref: G003, default: "3" }
+      - { name: record_sequence,            start: 9,   length: 5,   type: numeric,       ref: G038 }
+      - { name: segment,                    start: 14,  length: 1,   type: alpha,         ref: G039, default: "E" }
+      - { name: filler_1,                   start: 15,  length: 3,   type: blank,         ref: G004 }
+      - { name: company_doc_type,           start: 18,  length: 1,   type: numeric,       ref: G005 }
+      - { name: company_doc,                start: 19,  length: 14,  type: alpha,         ref: G006 }
+      - { name: agreement_code,             start: 33,  length: 20,  type: alpha,         ref: G007 }
+      - { name: branch,                     start: 53,  length: 5,   type: numeric,       ref: G008 }
+      - { name: branch_check_digit,         start: 58,  length: 1,   type: alpha,         ref: G009 }
+      - { name: account,                    start: 59,  length: 12,  type: numeric,       ref: G010 }
+      - { name: account_check_digit,        start: 71,  length: 1,   type: alpha,         ref: G011 }
+      - { name: branch_account_check_digit, start: 72,  length: 1,   type: alpha,         ref: G012 }
+      - { name: company_name,               start: 73,  length: 30,  type: alpha,         ref: G013 }
+      - { name: filler_2,                   start: 103, length: 6,   type: blank,         ref: G004 }
+      - { name: entry_nature,               start: 109, length: 3,   type: alpha,         ref: G084 }
+      - { name: complement_type,            start: 112, length: 2,   type: numeric,       ref: G085 }
+      - { name: complement,                 start: 114, length: 20,  type: alpha,         ref: G086 }
+      - { name: cpmf_exempt,                start: 134, length: 1,   type: alpha,         ref: G087 }
+      - { name: accounting_date,            start: 135, length: 8,   type: date_ddmmyyyy, ref: G088 }
+      - { name: entry_date,                 start: 143, length: 8,   type: date_ddmmyyyy, ref: G089 }
+      - { name: amount,                     start: 151, length: 18,  type: amount,        decimals: 2, ref: G090 }
+      - { name: debit_credit,               start: 169, length: 1,   type: alpha,         ref: G091 }
+      - { name: category,                   start: 170, length: 3,   type: numeric,       ref: G092 }
+      - { name: bank_history_code,          start: 173, length: 4,   type: alpha,         ref: G093 }
+      - { name: bank_history_text,          start: 177, length: 25,  type: alpha,         ref: G094 }
+      - { name: document_number,            start: 202, length: 39,  type: alpha,         ref: G095 }
+  - name: statement_batch_trailer
+    page: 107
+    when: { record_type: "5", batch_service: "04" }
+    fields:
+      - { name: bank_code,                  start: 1,   length: 3,   type: numeric,       ref: G001 }
+      - { name: batch,                      start: 4,   length: 4,   type: numeric,       ref: G002 }
+      - { name: record_type,                start: 8,   length: 1,   type: numeric,       ref: G003, default: "5" }
+      - { name: filler_1,                   start: 9,   length: 9,   type: blank,         ref: G004 }
+      - { name: company_doc_type,           start: 18,  length: 1,   type: numeric,       ref: G005 }
+      - { name: company_doc,                start: 19,  length: 14,  type: alpha,         ref: G006 }
+      - { name: agreement_code,             start: 33,  length: 20,  type: alpha,         ref: G007 }
+      - { name: branch,                     start: 53,  length: 5,   type: numeric,       ref: G008 }
+      - { name: branch_check_digit,         start: 58,  length: 1,   type: alpha,         ref: G009 }
+      - { name: account,                    start: 59,  length: 12,  type: numeric,       ref: G010 }
+      - { name: account_check_digit,        start: 71,  length: 1,   type: alpha,         ref: G011 }
+      - { name: branch_account_check_digit, start: 72,  length: 1,   type: alpha,         ref: G012 }
+      - { name: filler_2,                   start: 73,  length: 16,  type: blank,         ref: G004 }
+      - { name: blocked_over_24h,           start: 89,  length: 18,  type: amount,        decimals: 2, ref: E016 }
+      - { name: credit_limit,               start: 107, length: 18,  type: amount,        decimals: 2, ref: G096 }
+      - { name: blocked_up_to_24h,          start: 125, length: 18,  type: amount,        decimals: 2, ref: E018 }
+      - { name: closing_balance_on,         start: 143, length: 8,   type: date_ddmmyyyy, ref: G097 }
+      - { name: closing_balance,            start: 151, length: 18,  type: amount,        decimals: 2, ref: E020 }
+      - { name: closing_balance_side,       start: 169, length: 1,   type: alpha,         ref: G098 }
+      - { name: closing_balance_status,     start: 170, length: 1,   type: alpha,         ref: G099 }
+      - { name: record_count,               start: 171, length: 6,   type: numeric,       ref: G057 }
+      - { name: total_debits,               start: 177, length: 18,  type: amount,        decimals: 2, ref: E023 }
+      - { name: total_credits,              start: 195, length: 18,  type: amount,        decimals: 2, ref: E024 }
+      - { name: filler_3,                   start: 213, length: 28,  type: blank,         ref: G004 }
+  - name: statement_detail_x   # Split Payment (CBS/IBS) segments X-06 and X-07, pages 105-106
+    when: { record_type: "3", segment: "X" }
+    keep_raw: true            # recognized and stored, fields not mapped (tax data is out of scope)
