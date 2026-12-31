@@ -2,7 +2,7 @@ name: ${COMPOSE_PROJECT_NAME:-contrapartida}
 
 services:
   postgres:
-    image: postgres:18.7-trixie
+    image: postgres:19.0-trixie
     environment:
       POSTGRES_USER: contrapartida
       POSTGRES_PASSWORD: contrapartida # local development value only
